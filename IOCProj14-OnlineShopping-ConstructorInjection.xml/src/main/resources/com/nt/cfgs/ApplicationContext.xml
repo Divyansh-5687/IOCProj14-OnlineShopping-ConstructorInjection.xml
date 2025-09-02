@@ -1,0 +1,27 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Product Bean -->
+    <bean id="product" class="com.ssp.shopping.Product">
+        <constructor-arg value="P101"/>               <!-- productId -->
+        <constructor-arg value="Laptop"/>             <!-- productName -->
+        <constructor-arg value="1200.50"/>            <!-- price -->
+    </bean>
+
+    <!-- Order Bean -->
+    <bean id="order" class="com.ssp.shopping.Order">
+        <constructor-arg value="ORD5001"/>            <!-- orderId -->
+        <constructor-arg value="2"/>                  <!-- quantity -->
+        <constructor-arg ref="product"/>              <!-- Inject Product -->
+    </bean>
+
+    <!-- Customer Bean -->
+    <bean id="customer" class="com.ssp.shopping.Customer">
+        <constructor-arg value="Alice Johnson"/>      <!-- customerName -->
+        <constructor-arg value="alice@example.com"/>  <!-- email -->
+        <constructor-arg ref="order"/>                <!-- Inject Order -->
+    </bean>
+
+</beans>
